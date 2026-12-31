@@ -2,21 +2,25 @@
 
 **Priority:** Medium
 
+> Updated 2026-12-28 against current code (line refs refreshed, EmailMe claim removed).
+
 ## Issue
 
-`target="_blank" rel="noopener noreferrer"` is hand-written in 7+ places:
+`target="_blank" rel="noopener noreferrer"` is hand-written in 6 places:
 
-- `src/components/Menu/index.js:11-12,20-21`
-- `src/components/ProfileContent/index.js:23-24`
+- `src/components/Menu/index.js:10-13,18-21`
+- `src/components/ProfileContent/index.js:11-15`
 - `src/components/ProfileListItem/index.js:6`
-- `src/components/ProjectsListItem/index.js:26`
-- `src/components/ProjectsFeaturedSection/index.tsx:53-54,78-79`
+- `src/components/ProjectsListItem/index.js:24` — this one is worse: it uses Gatsby's
+  internal `<Link>` with an `href` prop instead of a plain `<a>`; see [[35-external-rows-use-gatsby-link]].
+- `src/components/ProjectsFeaturedSection/index.tsx:31-36`
 
-One inconsistency already exists: `EmailMe` uses `rel="noopener"` only. Easy to forget `rel` and introduce a tabnabbing/a11y regression.
+An `ExternalLink` component means one place to keep `rel` correct. (`EmailMe` used to be on
+this list; it is now a plain `mailto:` anchor with no `target`, so it no longer applies.)
 
 ## Fix
 
-Create `src/components/ExternalLink/index.tsx`:
+Create `src/components/ExternalLink/index.tsx` (`.tsx` per the migration rule):
 
 ```tsx
 export default function ExternalLink({ href, children, className }: {
@@ -27,8 +31,9 @@ export default function ExternalLink({ href, children, className }: {
 }
 ```
 
-Replace the 7+ call sites with it.
+Replace the call sites above. Do it together with [[35-external-rows-use-gatsby-link]] so
+`ProjectsListItem` converts once.
 
 ## Found by
 
-refactor-scanner
+refactor-scanner (refreshed 2026-12 senior-dev audit)

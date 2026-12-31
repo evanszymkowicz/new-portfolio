@@ -46,7 +46,7 @@ npm run clean        # Clean Gatsby cache
 
    **Impact**:
    - Core infrastructure ready for migration
-   - 94.2% JavaScript, 5.8% TypeScript
+   - ~67% JavaScript / 33% TypeScript by line count (32 `.js`/`.jsx` files vs 13 `.ts`/`.tsx`, 2026-12-28)
    - New components should be written in TypeScript
 
 2. **Implement SEO Component**

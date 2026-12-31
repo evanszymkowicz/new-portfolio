@@ -15,7 +15,7 @@ components, deployed to Cloudflare Pages.
 
 ## Architecture
 
-**Framework**: Gatsby 5 with React 18 and TypeScript. The codebase is mid-migration — 33 files are still `.js`/`.jsx` against 12 `.ts`/`.tsx`, but new work must be `.tsx`/`.ts`. Pages are in `src/pages/`, components in `src/components/`.
+**Framework**: Gatsby 5 with React 18 and TypeScript. The codebase is mid-migration — 32 files are still `.js`/`.jsx` against 13 `.ts`/`.tsx`, but new work must be `.tsx`/`.ts`. Pages are in `src/pages/`, components in `src/components/`.
 
 **Data flow**: Content lives in `src/data/*.json` (jobs, projects, skills). Gatsby's `gatsby-transformer-json` exposes these as GraphQL at build time. Pages query GraphQL and pass typed data props down to content components. The canonical types are in `src/types/index.ts`.
 

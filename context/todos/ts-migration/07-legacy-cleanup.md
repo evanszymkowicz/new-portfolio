@@ -4,11 +4,18 @@
 
 ## Scope
 
-- `src/components/Image/index.js` — legacy class-based `<picture>` component, confirmed unused (no imports found anywhere in `src`); delete rather than convert.
-- `prop-types` usage — after [[04-profile-section]] removes it from `EmailMe`, re-grep `src` for `from "prop-types"` to confirm no remaining usages before considering the dependency itself for removal (it's currently a transitive dependency, not a direct one in `package.json`, so there's likely nothing to uninstall — verify with `npm ls prop-types`).
-- Re-run the JS/TS file count (`find src -name "*.js" -o -name "*.jsx" | grep -v __tests__ | grep -v __mocks__`) and update the "~94% JS / 6% TS" figure in `AGENTS.md`'s "Known state" section once sections 01-06 are merged.
+> Refreshed 2026-12-28: most of this section is done — `src/components/Image/` is deleted and
+> `grep -rn prop-types src package.json` returns nothing. What remains:
+
+- Re-run the JS/TS file count (`find src -name "*.js" -o -name "*.jsx" | wc -l` vs the
+  `.ts`/`.tsx` count) and update the figures in `AGENTS.md`'s "Known state" and
+  `README.md` (line 49: "94.2% JavaScript") once sections 01-06 are merged — the "~94% / 6%"
+  claim in `AGENTS.md` is already stale (32 JS / 13 TS files as of 2026-12-28).
+- With `src/utils/functions.js` slated for deletion by
+  [[41-inline-getcurrentyear-delete-functions]], section 02 may vanish by deletion instead of
+  conversion.
 
 ## Verify
 
-- `npm run lint`, `npm run type-check`, full `npm test` after deletions.
-- Confirm `npm run build` output has no missing-module errors from the deleted `Image` component.
+- `npm run lint`, `npm run type-check`, `npm run build` must stay clean after deletions
+  (no `npm test` exists — see `AGENTS.md` "Known state").
